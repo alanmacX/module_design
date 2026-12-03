@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FridgeMemo 2.0 · 全量模版工作台（58 款）</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; background: #ECEAE4; color: #1E201D; font: 14px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+    header { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin-bottom: 20px; padding: 16px 20px; background: rgba(255,255,255,0.78); backdrop-filter: blur(14px); border-radius: 18px; border: 1px solid rgba(0,0,0,0.06); position: sticky; top: 12px; z-index: 10; }
+    h1 { font-size: 18px; margin: 0; margin-right: auto; }
+    label { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: #555; }
+    select { font: inherit; padding: 6px 10px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.14); background: #fff; color: #1E201D; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab { border: 0; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,0.72); color: #333; cursor: pointer; font-size: 13px; }
+    .tab.active { background: #1E201D; color: #F7F5F0; }
+    main { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size)), 1fr)); gap: 22px; }
+    article { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    figure { margin: 0; width: var(--size); max-width: 100%; aspect-ratio: var(--ratio); display: flex; align-items: center; justify-content: center; border-radius: 22px; overflow: hidden; box-shadow: 0 10px 28px rgba(0,0,0,0.08); background: transparent; }
+    figure svg { display: block; width: 100%; height: 100%; }
+    .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 0 4px; }
+    .meta strong { font-size: 14px; font-weight: 600; }
+    .meta code { font-size: 11px; color: #666; background: rgba(0,0,0,0.05); padding: 2px 6px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="title">FridgeMemo 2.0 · 全量模版工作台</h1>
+    <label>数据
+      <select id="mode">
+        <option value="normal">日常</option>
+        <option value="long">长文本／密集课程</option>
+        <option value="empty">空数据</option>
+        <option value="invalid">边界数据</option>
+      </select>
+    </label>
+    <label>配色
+      <select id="palette">
+        <option value="">主打</option>
+        <option value="cream">奶油</option>
+        <option value="cobalt">钴蓝</option>
+        <option value="ink">墨色</option>
+      </select>
+    </label>
+    <label>画幅
+      <select id="aspect">
+        <option value="1">2×2 / 4×4 方形</option>
+        <option value="2">2×4 横向</option>
+      </select>
+    </label>
+    <label>尺寸
+      <select id="size">
+        <option value="240" selected>240px</option>
+        <option value="180">180px（小卡极限）</option>
+        <option value="320">320px（大图审阅）</option>
+      </select>
+    </label>
+  </header>
+
+  <nav class="tabs" id="tabs"></nav>
+  <main id="grid"></main>
+
+  <script src="runtime/shared-models.js"></script>
+  <script src="runtime/shared-materials.js"></script>
+  <script src="runtime/capabilities.js"></script>
+  <script src="runtime/renderer.js"></script>
+  <script src="runtime/fixtures.js"></script>
+  <script>
+    (async () => {
+      if (window.FridgeMaterials?.template_digits) {
+        const font = new FontFace('TemplateDigits', `url(${FridgeMaterials.template_digits})`);
+        await font.load();
+        document.fonts.add(font);
+      }
+      const petIds = FridgeCore.load('CardTemplate').PET_TEMPLATE_IDS;
+      const GROUPS = [
+        { key: 'all', label: '全部' },
+        { key: 'pet', label: '小贴空间' },
+        { key: 'time', label: '时间与日历', kinds: ['clock', 'date', 'calendar', 'lunar', 'worldclock', 'dayprogress', 'yearprogress'] },
+        { key: 'life', label: '日程、天气与记录', kinds: ['weatherLocal', 'agenda', 'timetable', 'countdown', 'anniversary', 'battery'] },
+        { key: 'album', label: '音乐专辑', kinds: ['album'] },
+        { key: 'ensemble', label: '一体表盘', kinds: ['ensemble'] }
+      ];
+      let activeGroup = 'all';
+
+      function matchGroup(def) {
+        if (activeGroup === 'all') return true;
+        if (activeGroup === 'pet') return petIds.includes(def.id);
+        const g = GROUPS.find(x => x.key === activeGroup);
+        return g && g.kinds ? g.kinds.includes(def.kind) : true;
+      }
+
+      function renderTabs() {
+        const el = document.getElementById('tabs');
+        el.innerHTML = GROUPS.map(g => {
+          const count = TemplateReview.catalog.filter(d => {
+            if (g.key === 'all') return true;
+            if (g.key === 'pet') return petIds.includes(d.id);
+            return g.kinds.includes(d.kind);
+          }).length;
+          return `<button class="tab ${activeGroup === g.key ? 'active' : ''}" data-key="${g.key}">${g.label} (${count})</button>`;
+        }).join('');
+        el.querySelectorAll('button').forEach(btn => {
+          btn.onclick = () => { activeGroup = btn.dataset.key; renderTabs(); draw(); };
+        });
+      }
+
+      function draw() {
+        const mode = document.getElementById('mode').value;
+        const palette = document.getElementById('palette').value;
+        const aspect = Number(document.getElementById('aspect').value);
+        const size = Number(document.getElementById('size').value);
+        document.documentElement.style.setProperty('--size', size + 'px');
+        document.documentElement.style.setProperty('--ratio', aspect === 2 ? '2 / 1' : '1 / 1');
+        const list = TemplateReview.catalog.filter(matchGroup);
+        document.getElementById('title').textContent = `FridgeMemo 2.0 · 全量模版工作台（${list.length} / ${TemplateReview.catalog.length} 款）`;
+        const schema = FridgeCore.load('CardSchema');
+        document.getElementById('grid').innerHTML = list.map(def => {
+          const card = TemplateReview.card(def.id, mode, palette, aspect);
+          if (card.capability && card.capability.k === 'weatherLocal' && mode !== 'empty') {
+            card.capability.weatherSnapshot = {
+              source: 'metno',
+              city: mode === 'long' ? '乌鲁木齐市高新技术产业开发区' : '上海',
+              celsius: mode === 'invalid' ? -3 : 24,
+              condition: mode === 'invalid' ? '雪' : '晴',
+              attributions: ['MET Norway'],
+              observedAt: TemplateReview.tick,
+              fetchedAt: TemplateReview.tick,
+              expiresAt: TemplateReview.tick + 3 * 3600000
+            };
+          }
+          const state = schema.defaultState();
+          state.canvasAspect = card.w / card.h;
+          state.background.mode = 'transparent';
+          card.x = 0; card.y = 0; card.w = 344; card.h = 344 / state.canvasAspect;
+          state.cards = [card];
+          const svg = FridgeWeb.renderPackage({ format: 'fridgememo-template', version: 3, kind: 'canvas', state, assets: [] }, size, TemplateReview.tick, { namespace: def.id }).svg;
+          return `<article data-id="${def.id}"><figure>${svg}</figure><div class="meta"><strong>${def.name}</strong><code>${def.id}</code></div></article>`;
+        }).join('');
+      }
+
+      renderTabs();
+      document.querySelectorAll('select').forEach(s => s.onchange = draw);
+      draw();
+    })();
+  </script>
+</body>
+</html>

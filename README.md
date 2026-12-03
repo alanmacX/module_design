@@ -1,5 +1,18 @@
 # Module Design
 
+## 2.0 全量生产模版库 & 小贴离线 3D 设计工作台（无需鸿蒙设备）
+
+- **[Catalog v2 · 全量 58 款模版工作台](catalog-v2/README.md)**：完整同步 `FridgeMemo` 全部 51 款单卡 + 7 款一体式组合（补齐此前缺失的 44 款模版及 2.0 新增 `pet-weather`），共享生产渲染引擎，浏览器即可切换 4 套配色、方形/横向、4 种边界数据与 180px 极限尺寸。
+- **[XiaoTie Studio · 小贴离线 3D & 小组件工作台](xiaotie-studio/README.md)**：内含 `xiaotie_space.glb` 3D 建模源文件、PBR 材质/法线贴图、独立 WebGL 3D 舞台（支持拖拽旋转、换装与互动），以及全部 5 款小贴小组件（天气/景深时钟/电量/倒数/课表）与 `PetStateMachine` 7 种天气情景实时模拟。
+
+```bash
+python3 -m http.server 8080
+# 全量 58 款模版：http://localhost:8080/catalog-v2/
+# 小贴 3D 与小组件设计台：http://localhost:8080/xiaotie-studio/
+```
+
+---
+
 ## 第五批入选：Wave 5 Curated（热敏锯齿小票 · Receipt）
 
 第五批筛选保留的拟物热敏出纸日程小票（`agenda`），支持 `2×2` 方形与 `2×4` 横向双栏版式及三套机身纸张材质。
