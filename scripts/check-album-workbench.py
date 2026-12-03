@@ -48,10 +48,10 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,direct
         page.locator('#mode').select_option('empty')
         assert page.get_by_text('未添加封面',exact=True).count()==2
         page.locator('[data-key=all]').click()
-        assert page.locator('#grid article').count()==49
+        assert page.locator('#grid article').count()==4
         assert page.locator('#grid article[data-id^="album-"]').count()==2
         page.locator('[data-key=pet]').click()
-        assert page.locator('#grid article').count()==5
+        assert page.locator('#grid article').count()==2
         page.goto(base+'album/')
         page.locator('summary').click()
         from io import BytesIO
@@ -70,4 +70,4 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,direct
         assert not errors,errors
         b.close()
     server.shutdown()
-print('PASS: 8 real album renders, 320/390/790px, integrated two-album tab, 47 unchanged peers, pet subset, extremes and local import.')
+print('PASS: 8 real album renders, 320/390/790px, integrated two-album tab, approved-only catalog, pet subset, extremes and local import.')

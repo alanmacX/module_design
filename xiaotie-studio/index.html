@@ -1,228 +1,26 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>小贴离线设计工作台 · XiaoTie 3D &amp; Widget Studio</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #ECE9E1; color: #1E201D; font: 14px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
-    .layout { display: grid; grid-template-columns: minmax(360px, 460px) 1fr; min-height: 100vh; }
-    @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
-    .pane-3d { background: #F6F3EB; border-right: 1px solid rgba(0,0,0,0.08); display: flex; flex-direction: column; padding: 20px; gap: 14px; }
-    .stage-wrap { position: relative; width: 100%; aspect-ratio: 4 / 5; border-radius: 24px; overflow: hidden; background: #F7F4EE; box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
-    .stage-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
-    .panel { background: rgba(255,255,255,0.78); border-radius: 16px; padding: 14px; border: 1px solid rgba(0,0,0,0.06); display: flex; flex-direction: column; gap: 10px; }
-    .panel h2 { margin: 0; font-size: 14px; font-weight: 600; color: #333; }
-    .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    button.pill { border: 1px solid rgba(0,0,0,0.12); background: #fff; color: #222; padding: 6px 11px; border-radius: 999px; font-size: 12px; cursor: pointer; }
-    button.pill.active { background: #1E201D; color: #F7F5F0; border-color: #1E201D; }
-    .pane-widgets { padding: 24px; display: flex; flex-direction: column; gap: 18px; }
-    .top-bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; background: rgba(255,255,255,0.78); padding: 14px 18px; border-radius: 18px; border: 1px solid rgba(0,0,0,0.06); }
-    .top-bar h1 { font-size: 18px; margin: 0; margin-right: auto; }
-    label { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: #555; }
-    select { font: inherit; padding: 6px 10px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.14); background: #fff; }
-    .fsm-card { background: #1E201D; color: #F5F2EA; border-radius: 16px; padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; font-size: 13px; }
-    .fsm-card code { background: rgba(255,255,255,0.14); padding: 2px 8px; border-radius: 6px; font-size: 12px; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
-    .card-box { display: flex; flex-direction: column; gap: 8px; }
-    .card-frame { width: 100%; aspect-ratio: var(--ratio); border-radius: 22px; overflow: hidden; box-shadow: 0 10px 28px rgba(0,0,0,0.08); }
-    .card-frame svg { width: 100%; height: 100%; display: block; }
-    .card-title { display: flex; justify-content: space-between; align-items: center; padding: 0 4px; font-size: 13px; }
-    .card-title code { font-size: 11px; color: #666; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小贴空间</title>
+<style>
+ body{margin:0;padding:28px;background:#edece4;color:#26332a;font:16px/1.5 system-ui,"PingFang SC",sans-serif}
+ main{width:min(100%,680px);margin:auto}
+ h1{margin:4px 0 12px}
+ nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px}
+ nav a{display:grid;gap:4px;padding:16px 20px;background:#e1e8d8;border-radius:11px;text-decoration:none}
+ a{color:#31533e}
+ nav strong{font-size:20px}
+ footer{margin-top:18px;font-size:13px}
+</style>
 </head>
-<body>
-  <div class="layout">
-    <section class="pane-3d">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong style="font-size:16px;">3D 小贴实时舞台（xiaotie_space.glb）</strong>
-        <button class="pill active" id="hopBtn">逗小贴跳一下</button>
-      </div>
-      <div class="stage-wrap">
-        <iframe id="stageFrame" src="pet3d/stage.html" title="小贴 3D 舞台"></iframe>
-      </div>
-      <div class="panel">
-        <h2>外观与材质（实时同步 3D 模型）</h2>
-        <div class="row" id="speciesRow"></div>
-        <div class="row" id="materialRow"></div>
-        <div class="row" id="paletteRow"></div>
-        <div class="row" id="hatRow"></div>
-        <div class="row" id="decorRow"></div>
-      </div>
-    </section>
-
-    <section class="pane-widgets">
-      <div class="top-bar">
-        <h1>小贴小组件离线设计台（5 款全套）</h1>
-        <label>天气情景
-          <select id="weatherScenario">
-            <option value="sunny">晴热 · 28° 晴（3D 太阳）</option>
-            <option value="cloudsun">多云 · 20° 多云（3D 晴云）</option>
-            <option value="overcast">阴天 · 17° 阴（3D 双云）</option>
-            <option value="rain">雨天 · 18° 大雨（3D 小雨伞+雨滴）</option>
-            <option value="snow">降雪 · -2° 雪（3D 雪云+雪球）</option>
-            <option value="night">晴夜 · 16° 晴 22:30（3D 月亮+星星）</option>
-            <option value="empty">未获取天气</option>
-          </select>
-        </label>
-        <label>画幅
-          <select id="aspect">
-            <option value="1">方形 (2×2 / 4×4)</option>
-            <option value="2">横向 (2×4)</option>
-          </select>
-        </label>
-        <label>配色
-          <select id="widgetPalette">
-            <option value="">主打</option>
-            <option value="cream">奶油</option>
-            <option value="cobalt">钴蓝</option>
-            <option value="ink">墨色</option>
-          </select>
-        </label>
-        <label>景深层
-          <select id="depthMode">
-            <option value="front">小贴在前（景深）</option>
-            <option value="back">数字在前</option>
-          </select>
-        </label>
-      </div>
-
-      <div class="fsm-card" id="fsmReadout"></div>
-      <div class="cards" id="widgetGrid"></div>
-    </section>
-  </div>
-
-  <script src="../catalog-v2/runtime/shared-models.js"></script>
-  <script src="../catalog-v2/runtime/shared-materials.js"></script>
-  <script src="../catalog-v2/runtime/capabilities.js"></script>
-  <script src="../catalog-v2/runtime/renderer.js"></script>
-  <script>
-    (async () => {
-      if (window.FridgeMaterials?.template_digits) {
-        const font = new FontFace('TemplateDigits', `url(${FridgeMaterials.template_digits})`);
-        await font.load();
-        document.fonts.add(font);
-      }
-
-      // 1. 3D Stage Controls
-      const petState = {
-        species: 'mochi-cat',
-        materialId: 'clay',
-        paletteId: 'cream-apricot',
-        hat: 'none',
-        showLamp: true,
-        showPlant: true,
-        showVinyl: true,
-        lampOn: false,
-        hopTrigger: 0
-      };
-      const frame = document.getElementById('stageFrame');
-      function push3D() {
-        try {
-          frame.contentWindow?.applyPetState?.(JSON.stringify(petState));
-        } catch (_) {}
-      }
-      frame.onload = () => setTimeout(push3D, 150);
-      document.getElementById('hopBtn').onclick = () => { petState.hopTrigger += 1; push3D(); };
-
-      function mountPills(id, items, getVal, setVal) {
-        const el = document.getElementById(id);
-        function render() {
-          el.innerHTML = items.map(([k, label]) =>
-            `<button class="pill ${getVal() === k ? 'active' : ''}" data-k="${k}">${label}</button>`
-          ).join('');
-          el.querySelectorAll('button').forEach(b => {
-            b.onclick = () => { setVal(b.dataset.k); render(); push3D(); };
-          });
-        }
-        render();
-      }
-
-      mountPills('speciesRow', [['mochi-cat', '圆球'], ['cloud-bunny', '鹅卵石'], ['star-puff', '星星']], () => petState.species, v => petState.species = v);
-      mountPills('materialRow', [['clay', '哑光软陶'], ['felt', '短绒布'], ['ceramic', '柔釉陶瓷']], () => petState.materialId, v => petState.materialId = v);
-      mountPills('paletteRow', [['cream-apricot', '奶油杏'], ['taro-milk', '芋奶蓝'], ['matcha-oat', '抹茶燕麦'], ['sesame-latte', '芝麻拿铁'], ['cocoa-toast', '可可吐司']], () => petState.paletteId, v => petState.paletteId = v);
-      mountPills('hatRow', [['none', '无头饰'], ['sprout', '嫩叶'], ['beret', '贝雷帽'], ['headphones', '耳机'], ['crown', '皇冠'], ['ribbon', '蝴蝶结'], ['halo', '光环'], ['bunny', '兔耳']], () => petState.hat, v => petState.hat = v);
-
-      function renderDecor() {
-        const el = document.getElementById('decorRow');
-        const toggles = [['showLamp', '台灯'], ['lampOn', '暖光'], ['showPlant', '多肉'], ['showVinyl', '黑胶']];
-        el.innerHTML = toggles.map(([k, label]) =>
-          `<button class="pill ${petState[k] ? 'active' : ''}" data-k="${k}">${label}</button>`
-        ).join('');
-        el.querySelectorAll('button').forEach(b => {
-          b.onclick = () => { petState[b.dataset.k] = !petState[b.dataset.k]; renderDecor(); push3D(); };
-        });
-      }
-      renderDecor();
-
-      // 2. All 5 XiaoTie Widget Templates + Unified PetStateMachine Inspector
-      const schema = FridgeCore.load('CardSchema');
-      const factory = FridgeCore.load('TemplateFactory');
-      const sm = FridgeCore.load('PetStateMachine');
-      const petIds = FridgeCore.load('CardTemplate').PET_TEMPLATE_IDS;
-      const defs = FridgeCore.load('CardTemplate').CARD_TEMPLATES;
-
-      const SCENARIOS = {
-        sunny:    { city: '上海', celsius: 28, condition: '晴',   hour: 13, has: true },
-        cloudsun: { city: '杭州', celsius: 20, condition: '多云', hour: 14, has: true },
-        overcast: { city: '成都', celsius: 17, condition: '阴',   hour: 15, has: true },
-        rain:     { city: '广州', celsius: 18, condition: '大雨', hour: 11, has: true },
-        snow:     { city: '哈尔滨', celsius: -2, condition: '雪', hour: 9,  has: true },
-        night:    { city: '北京', celsius: 16, condition: '晴',   hour: 22, has: true },
-        empty:    { city: '',     celsius: NaN, condition: '',    hour: 12, has: false }
-      };
-
-      function drawWidgets() {
-        const sc = SCENARIOS[document.getElementById('weatherScenario').value];
-        const aspect = Number(document.getElementById('aspect').value);
-        const palette = document.getElementById('widgetPalette').value;
-        const front = document.getElementById('depthMode').value === 'front';
-        document.documentElement.style.setProperty('--ratio', aspect === 2 ? '2 / 1' : '1 / 1');
-
-        const tick = Date.parse(`2026-12-03T${String(sc.hour).padStart(2, '0')}:30:00+08:00`);
-        const perf = sm.resolveWeatherPetState(sc.condition, sc.celsius, sc.hour, sc.has);
-        const spec = sm.petStateSpec(perf.state);
-        document.getElementById('fsmReadout').innerHTML =
-          `<strong>PetStateMachine 实时输出</strong>` +
-          `<span>状态：<code>${spec.state}</code>（${spec.label}）</span>` +
-          `<span>3D 动画：<code>${spec.reaction}</code></span>` +
-          `<span>表情：<code>${spec.face}</code></span>` +
-          `<span>短句：<code>${perf.line}</code></span>`;
-
-        document.getElementById('widgetGrid').innerHTML = petIds.map(id => {
-          const def = defs.find(d => d.id === id);
-          const card = factory.makeTemplateCards(id, aspect, () => id + '_0', tick)[0];
-          card.template.palette = palette;
-          card.template.petForeground = front;
-          if (id === 'pet-battery') { card.capability.percent = 76; card.capability.charging = true; }
-          if (id === 'pet-countdown') { card.capability.title = '春节回家'; card.capability.date = '2027-02-06'; }
-          if (id === 'pet-timetable') {
-            card.capability.semester = '2026-08-31';
-            card.capability.courses = [
-              { id: 'c1', name: '交互设计工作室', room: '美术楼 402', day: 4, start: '10:00', end: '11:40', firstWeek: 1, lastWeek: 20, parity: 0 },
-              { id: 'c2', name: '图形学与着色器', room: '计算楼 208', day: 4, start: '14:00', end: '15:40', firstWeek: 1, lastWeek: 20, parity: 0 }
-            ];
-          }
-          if (id === 'pet-weather' && sc.has) {
-            card.capability.weatherSnapshot = {
-              source: 'metno', city: sc.city, celsius: sc.celsius, condition: sc.condition,
-              attributions: ['MET Norway'], observedAt: tick, fetchedAt: tick, expiresAt: tick + 3 * 3600000
-            };
-          }
-          const state = schema.defaultState();
-          state.canvasAspect = card.w / card.h;
-          state.background.mode = 'transparent';
-          card.x = 0; card.y = 0; card.w = 344; card.h = 344 / state.canvasAspect;
-          state.cards = [card];
-          const svg = FridgeWeb.renderPackage({ format: 'fridgememo-template', version: 3, kind: 'canvas', state, assets: [] }, 300, tick, { namespace: id }).svg;
-          return `<div class="card-box"><div class="card-frame">${svg}</div><div class="card-title"><strong>${def ? def.name : id}</strong><code>${id}</code></div></div>`;
-        }).join('');
-      }
-
-      document.querySelectorAll('select').forEach(s => s.onchange = drawWidgets);
-      drawWidgets();
-    })();
-  </script>
-</body>
+<body><main>
+<h1>小贴空间</h1>
+<nav aria-label="定稿预览">
+<a href="./weather/"><strong>小贴天气</strong><span>晴、多云、雨和雪</span></a>
+<a href="./course/"><strong>小贴课签</strong><span>本节压在前面，下一节叠在后面</span></a>
+</nav>
+<footer><a href="../catalog-v2/">全部定稿</a> · <a href="./pet3d/stage.html">3D 模型工作台</a></footer>
+</main></body>
 </html>

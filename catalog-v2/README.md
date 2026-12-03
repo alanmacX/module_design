@@ -1,27 +1,9 @@
-# FridgeMemo 2.0 模版工作台（方形 50 款）
+# 定稿目录
 
-本目录从主工程同步浏览器渲染内核。目录中保留 47 款非专辑模版；原有 11 款专辑外观不再展示，改用新的[唱片封套、对开与纯封面](album/README.md)。旧专辑编号仍保留在上游兼容数据内，避免影响现有文件。
+[打开目录](index.html)。方形列出五款；切换横版不出现方形专用的「纯封面」。
+底层只保留「小贴课签」使用的 FridgeMemo 共享模型；目录不从旧模型注册表加载模板。
 
-## 无需鸿蒙设备，浏览器直接预览与验收
+从仓库根目录运行 `python3 -m http.server 8080` 后，访问 `http://localhost:8080/catalog-v2/`。
 
-在 `module_design/` 根目录启动任意本地静态服务即可：
-
-```bash
-python3 -m http.server 8080
-# 打开 http://localhost:8080/catalog-v2/
-```
-
-支持实时切换：
-- **分类筛选**：全部（方形 50／横版 49）/ 小贴空间（5）/ 时间与日历 / 日程、天气与记录 / 音乐专辑（方形 3／横版 2） / 一体表盘（7）
-- **画幅**：`2×2 / 4×4` 方形 vs `2×4` 横向
-- **配色**：主打 / 奶油 / 钴蓝 / 墨色（新专辑随封面自动采色）
-- **数据边界**：日常 / 长文本密集课程 / 空数据 / 边界数据
-- **实际尺寸**：`180px`（小卡可读性极限）/ `240px` / `320px`
-
-## 从主工程同步最新模版
-
-主工程修改模版并执行 `node previewer/build.cjs` 后，在 `module_design/` 运行：
-
-```bash
-./scripts/sync-from-fridgememo.sh
-```
+使用 Chromium 与 Python Playwright 检查：`BROWSER=/path/to/chromium python3 scripts/check-approved.py`。
+同时可运行 `scripts/check-album-ambient.py`、`scripts/check-album-ink.py`、`scripts/check-album-workbench.py`、`scripts/check-pet-course.py`。专辑线上示例来自 Apple Music，测试图源准备方式见 [专辑说明](album/README.md)。
