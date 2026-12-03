@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小贴天气 · 3D 图标</title>
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="weather.css">
+<script type="module" src="weather.js"></script>
+</head>
+<body>
+<main>
+  <header><div class="brand">小贴天气</div><h1>3D 天气图标</h1></header>
+  <div class="grid" aria-hidden="true"><span>方形</span><span>横版</span></div>
+  <section aria-labelledby="sunny-label"><h2 id="sunny-label">晴</h2><div data-weather-pair="sunny"></div></section>
+  <section aria-labelledby="cloudy-label"><h2 id="cloudy-label">多云</h2><div data-weather-pair="cloudy"></div></section>
+  <section aria-labelledby="rain-label"><h2 id="rain-label">小雨</h2><div data-weather-pair="rain"></div></section>
+  <section aria-labelledby="snow-label"><h2 id="snow-label">小雪</h2><div data-weather-pair="snow"></div></section>
+</main>
+</body>
+</html>
