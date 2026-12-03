@@ -1,12 +1,11 @@
 # Module Design
 
-当前只收录五款已确认的 FridgeMemo 网页预览。
+当前只收录四款已确认的 FridgeMemo 网页预览。
 
 | 类别 | 设计 | 画幅 |
 | --- | --- | --- |
 | 专辑 | [唱片封套](catalog-v2/album/?design=sleeve) | 方形、横版 |
 | 专辑 | [对开](catalog-v2/album/?design=ink) | 方形、横版 |
-| 专辑 | [纯封面](catalog-v2/album/?design=ambient) | 仅方形 |
 | 小贴 | [小贴天气](xiaotie-studio/weather/) | 方形、横版 |
 | 小贴 | [小贴课签](xiaotie-studio/course/) | 方形、横版 |
 

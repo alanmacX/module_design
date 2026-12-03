@@ -2,22 +2,18 @@
 document.documentElement.toggleAttribute('data-sheet',new URLSearchParams(location.search).has('sheet'));
 const records=document.querySelector('#records'),selector=document.querySelector('#album-design');
 const requested=new URLSearchParams(location.search).get('design');
-selector.value=['ink','ambient'].includes(requested)?requested:'sleeve';
+selector.value=requested==='ink'?requested:'sleeve';
 let imported,activeUrl,generation=0;
 function row(album){
   const el=document.createElement('section');
   el.className='record-row';
   el.setAttribute('aria-label',album.title||'自选封面');
-  if(selector.value==='ambient')el.append(FridgeAmbient.card(album));
-  else {
-    const engine=selector.value==='ink'?FridgeInk:FridgeSleeve;
-    el.append(engine.card(album,'square'),engine.card(album,'wide'));
-  }
+  const engine=selector.value==='ink'?FridgeInk:FridgeSleeve;
+  el.append(engine.card(album,'square'),engine.card(album,'wide'));
   return el;
 }
 function draw(){
   const title=selector.selectedOptions[0].textContent;
-  document.documentElement.toggleAttribute('data-cover-only',selector.value==='ambient');
   document.querySelector('#design-name').textContent=title;
   document.title='FridgeMemo · '+title;
   records.replaceChildren(...[...(imported?[imported]:[]),...FridgeSleeve.presets].map(row));

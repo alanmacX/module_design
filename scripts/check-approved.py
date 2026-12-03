@@ -24,8 +24,9 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=root)) as s:
         errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(base+'/catalog-v2/')
         ids=lambda:page.locator('#grid article').evaluate_all("(rows)=>rows.map(row=>row.dataset.id)")
-        assert ids()==['album-sleeve-stage','album-ink','album-ambient','pet-weather-3d','pet-course-slip']
+        assert ids()==['album-sleeve-stage','album-ink','pet-weather-3d','pet-course-slip']
         assert page.evaluate('document.documentElement.scrollWidth===innerWidth')
+        assert not page.request.get(base+'/catalog-v2/album/ambient.js').ok
         page.locator('#aspect').select_option('2')
         assert ids()==['album-sleeve-stage','album-ink','pet-weather-3d','pet-course-slip']
         page.locator('button[data-key=pet]').click()
@@ -43,4 +44,4 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=root)) as s:
         assert not errors,errors
         browser.close()
     s.shutdown()
-print('PASS five approved entries, square-only cover, old paths removed, and both XiaoTie previews.')
+print('PASS four approved entries, old paths removed, and both XiaoTie previews.')

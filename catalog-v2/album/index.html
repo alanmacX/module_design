@@ -6,17 +6,15 @@
 <title>FridgeMemo · 唱片封套</title>
 <link rel="stylesheet" href="sleeve.css">
 <link rel="stylesheet" href="ink.css">
-<link rel="stylesheet" href="ambient.css">
 <link rel="stylesheet" href="review.css">
 <script src="sleeve.js" defer></script>
 <script src="ink.js" defer></script>
-<script src="ambient.js" defer></script>
 <script src="review.js" defer></script>
 </head>
 <body>
 <main>
 <header><h1 id="design-name">唱片封套</h1><a href="../">FridgeMemo</a></header>
-<label class="design-control">模板 <select id="album-design"><option value="sleeve">唱片封套</option><option value="ink">对开</option><option value="ambient">纯封面</option></select></label>
+<label class="design-control">模板 <select id="album-design"><option value="sleeve">唱片封套</option><option value="ink">对开</option></select></label>
 <details id="local"><summary>用自己的封面试试</summary><form><label>封面 <input name="cover" type="file" accept="image/*" required></label><label data-metadata>专辑名 <input name="title" maxlength="160"></label><label data-metadata>艺人 <input name="artist" maxlength="120"></label><button>预览</button><output aria-live="polite"></output></form></details>
 <div class="labels" aria-hidden="true"><span>方形</span><span>横版</span></div>
 <div id="records"></div>

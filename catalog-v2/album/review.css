@@ -19,11 +19,3 @@ form output{flex-basis:100%}
 
 .design-control{display:inline-flex;gap:8px;align-items:baseline;margin-top:12px}
 .design-control select{font:inherit;padding:4px 8px;border-color:#b6b4a9;border-radius:5px;background:#f6f4ed;color:inherit}
-
-[data-cover-only] .labels,[data-cover-only] form [data-metadata]{display:none}
-[data-cover-only] #records{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
-[data-cover-only] .record-row{display:block;margin:0}
-[data-cover-only][data-sheet] header{display:none}
-[data-cover-only][data-sheet] main{width:min(100%,706px);padding:24px}
-[data-cover-only][data-sheet] #records{margin-top:0}
-@media(max-width:520px){[data-cover-only][data-sheet] main{padding:12px}[data-cover-only] #records{gap:8px}}

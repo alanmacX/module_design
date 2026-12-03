@@ -2,7 +2,6 @@
 const approved=Object.freeze([
   {id:'album-sleeve-stage',name:'唱片封套',group:'album',look:'sleeve',engine:FridgeSleeve},
   {id:'album-ink',name:'对开',group:'album',look:'ink',engine:FridgeInk},
-  {id:'album-ambient',name:'纯封面',group:'album',look:'ambient',engine:FridgeAmbient,squareOnly:true},
   {id:'pet-weather-3d',name:'小贴天气',group:'pet',url:'../xiaotie-studio/weather/'},
   {id:'pet-course-slip',name:'小贴课签',group:'pet',url:'../xiaotie-studio/course/'}
 ]);
@@ -17,9 +16,8 @@ function node(tag,cls,words){
   if(words)e.textContent=words;
   return e;
 }
-function applicable(aspect){return approved.filter(x=>aspect!=='wide'||!x.squareOnly);}
 function tabBar(){
-  const options=applicable(get('aspect')==='2'?'wide':'square');
+  const options=approved;
   const activeElement=document.activeElement;
   const restore=tabs.contains(activeElement)?activeElement.dataset.key:null;
   tabs.replaceChildren(...Object.entries(groupLabels).map(([id,name])=>{
@@ -34,7 +32,7 @@ function draw(){
   const aspect=get('aspect')==='2'?'wide':'square',mode=get('mode');
   document.documentElement.style.setProperty('--size',get('size')+'px');
   document.documentElement.style.setProperty('--ratio',aspect==='wide'?'2 / 1':'1 / 1');
-  const options=applicable(aspect).filter(x=>current==='all'||x.group===current);
+  const options=approved.filter(x=>current==='all'||x.group===current);
   const albumMode=current==='pet';
   for(const id of ['size','mode','aspect'])document.getElementById(id).disabled=albumMode;
   document.getElementById('title').textContent='FridgeMemo · 已定稿模板';

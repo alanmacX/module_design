@@ -14,8 +14,4 @@
 
 检查脚本：`BROWSER=/path/to/chromium python3 scripts/check-album-ink.py`。以 `/catalog-v2/album/?design=ink` 直接打开对开预览。
 
-## 纯封面
-
-只提供正方形布局。卡片内不显示标题、艺人、按钮或空状态文案，画面中心是完整原图。外框从四条边的不同位置分段取色，贴近封面时沿用本地颜色，往外加宽取样范围并做平滑衰减；只渲染边框，不在原图上叠滤镜、文字或复制模糊图片。透明与非正方形图片保留原比例，用同一边框补齐画幅。直接打开 `/catalog-v2/album/?design=ambient`；`?design=ambient&sheet=1` 不显示任何版头和标题。
-
 离线 CI 可以设置 `ALBUM_ART_FIXTURES`，指向本地的四张示例图片（文件名参见 `sleeve.js`），通过浏览器拦截加载相同图源，不把原图放进代码仓库。
