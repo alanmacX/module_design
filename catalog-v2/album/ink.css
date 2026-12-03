@@ -1,0 +1,28 @@
+@font-face{font-family:AlbumNews;src:url('./fonts/Newsreader-SemiboldItalic.woff2') format('woff2');font-style:italic;font-weight:600;font-display:swap}
+.ink-card{--field:#e8e2d3;--stock:#397b7d;--fold:#b28865;--title:#172328;--artist:#373f40;position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:1;border-radius:11.8%;container-type:inline-size;background:var(--field);color:var(--title);font-family:system-ui,"PingFang SC","Noto Sans CJK SC",sans-serif;text-align:left}
+.ink-card[data-shape=wide]{aspect-ratio:2;border-radius:6.4%/12.8%}
+.ink-stock,.ink-fold{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.ink-stock{background:var(--stock);clip-path:polygon(0 0,100% 0,100% 57%,0 70%)}
+.ink-fold{background:var(--fold);clip-path:polygon(0 0,30.5% 0,30.5% 65.95%,0 70%)}
+.ink-card[data-shape=wide] .ink-stock{clip-path:polygon(0 0,49% 0,43% 100%,0 100%)}
+.ink-card[data-shape=wide] .ink-fold{clip-path:polygon(39% 0,49% 0,43% 100%,29% 100%)}
+.ink-art{position:absolute;top:5.8%;left:30.5%;width:63%;height:auto;aspect-ratio:1;object-fit:contain;display:block}
+.ink-card[data-shape=wide] .ink-art{top:9.5%;left:5%;width:40.5%}
+.ink-copy{position:absolute;bottom:5.8%;left:7%;right:6.5%}
+.ink-card[data-shape=wide] .ink-copy{bottom:12%;left:53.5%;right:6.5%}
+.ink-title{margin:0;font-family:AlbumNews,"Noto Serif CJK SC","Songti SC",Georgia,serif;font-size:15.8cqw;line-height:.89;font-weight:600;font-style:italic;letter-spacing:-.049em;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;padding-right:.06em}
+.ink-card[data-shape=wide] .ink-title{font-size:13.1cqw;white-space:nowrap;-webkit-line-clamp:2;line-height:.87;letter-spacing:-.04em}
+.ink-title span{display:block;white-space:nowrap}
+.ink-card[data-east-asian] .ink-title{font-style:normal;font-size:14.1cqw;letter-spacing:-.067em;line-height:1}
+.ink-card[data-east-asian][data-shape=wide] .ink-title{font-size:10.2cqw}
+.ink-card[data-long] .ink-title{font-size:9.1cqw;line-height:.96;-webkit-line-clamp:2}
+.ink-card[data-long][data-shape=wide] .ink-title{font-size:7.1cqw;line-height:.96;white-space:normal;-webkit-line-clamp:3}
+.ink-card[data-long]:not([data-shape=wide]) .ink-art{top:4.8%;width:61%}
+.ink-artist{margin:2cqw 0 0;font-size:5.7cqw;font-weight:530;line-height:1.07;color:var(--artist);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.ink-card[data-shape=wide] .ink-artist{margin-top:3cqw;font-size:4.1cqw}
+.ink-card[data-art-only] .ink-copy{display:none}
+.ink-card[data-art-only]:not([data-shape=wide]) .ink-art{top:12%;left:14%;width:72%}
+.ink-card[data-art-only][data-shape=wide] .ink-art{left:30%}
+.ink-card[data-empty] .ink-stock,.ink-card[data-empty] .ink-fold{opacity:.25}
+.ink-card[data-empty] .ink-title{font:550 max(12px,5.8cqw)/1.2 system-ui,sans-serif;letter-spacing:0}
+.ink-card[data-empty][data-shape=wide] .ink-title{font-size:max(12px,4.2cqw)}

@@ -1,0 +1,30 @@
+.record-card{--light:#566b68;--wall:#252e2c;--floor:#121b1b;--paper:#d0c5a9;position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:1;border-radius:11.8%;box-sizing:border-box;container-type:inline-size;background:radial-gradient(ellipse at 80% -9%,var(--light),transparent 73%),linear-gradient(164deg,var(--wall) 12%,var(--floor) 90%);color:#fbf8ef;font-family:system-ui,"PingFang SC","Noto Sans CJK SC",sans-serif;text-align:left}
+.record-card[data-shape=wide]{aspect-ratio:2;border-radius:6.4%/12.8%;background:radial-gradient(ellipse at 87% 10%,var(--light),transparent 60%),linear-gradient(114deg,var(--floor) 9%,var(--wall) 100%)}
+.record-shelf{position:absolute;inset:auto 0 0;height:32%;background:linear-gradient(180deg,#17130f66,#090a0c34);clip-path:polygon(0 33%,100% 0,100% 100%,0 100%);z-index:-1}
+.record-shadow{position:absolute;top:65%;left:12%;width:78%;height:12%;background:#08090bd1;filter:blur(3.6cqw);border-radius:50%;transform:rotate(-5deg);z-index:-1}
+.record-object{position:absolute;top:6.2%;left:19%;width:61%;aspect-ratio:1;perspective:280cqw;isolation:isolate}
+.record-sleeve{position:absolute;inset:0;background:var(--paper);transform:rotateX(5deg) rotateY(-16deg) rotateZ(-7deg);transform-style:preserve-3d;border-radius:1cqw;box-shadow:0 .5cqw 1.5cqw #100b095f,0 3cqw 8cqw #0c0a0899}
+.record-sleeve:after{content:"";position:absolute;z-index:-1;top:.5%;bottom:-.2%;width:3.2%;right:-2.5%;background:linear-gradient(90deg,#695743,var(--paper));transform:skewY(-8deg);border-radius:0 20% 15% 0}
+.record-sleeve:before{content:"";position:absolute;z-index:1;inset:0;border-radius:inherit;box-shadow:inset 0 .09cqw 0 #fff9,inset .3cqw 0 .15cqw #fff7,inset -.26cqw 0 .12cqw #100c0b70,inset 0 -.38cqw .15cqw #02030456;pointer-events:none}
+.record-art{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit}
+.record-copy{position:absolute;left:9%;right:9%;bottom:8%;text-shadow:0 .15cqw .9cqw #080a0a8c}
+.record-copy p{padding:0;margin:0;color:inherit}
+.record-copy .record-title{font-size:8.8cqw;line-height:.99;font-weight:630;letter-spacing:-.055em;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-wrap:balance}
+.record-copy .record-artist{font-weight:480;font-size:5.7cqw;line-height:1.1;color:#f6f1e4dc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2.3cqw}
+.record-card[data-shape=wide] .record-object{left:54%;top:9%;width:38%;perspective:145cqw}
+.record-card[data-shape=wide] .record-sleeve{transform:rotateX(7deg) rotateY(-21deg) rotateZ(-7.5deg)}
+.record-card[data-shape=wide] .record-shadow{left:49%;top:76%;width:51%;height:11%;filter:blur(2.9cqw)}
+.record-card[data-shape=wide] .record-copy{left:7%;right:50%;top:51%;bottom:auto;transform:translateY(-50%)}
+.record-card[data-shape=wide] .record-title{font-size:7.1cqw;-webkit-line-clamp:3}
+.record-card[data-shape=wide] .record-artist{font-size:3.75cqw;margin-top:2.25cqw}
+.record-card[data-long] .record-object{width:54%;left:23%;top:6%}
+.record-card[data-long] .record-title{font-size:7.35cqw}
+.record-card[data-long][data-shape=wide] .record-object{left:54%;top:9%;width:38%}
+.record-card[data-long][data-shape=wide] .record-title{font-size:6.1cqw}
+.record-card[data-art-only]:not([data-shape=wide]) .record-object{width:70%;left:15%;top:14%}
+.record-card[data-art-only][data-shape=wide] .record-object{left:30%;top:9%;width:39%}
+.record-card[data-art-only][data-shape=wide] .record-shadow{left:23%;width:60%}
+.record-card[data-empty] .record-sleeve{background:linear-gradient(135deg,#827c70,#504d46);border:1px dashed #ede9db72}
+.record-card[data-empty] .record-copy p{font-size:max(12px,5.4cqw);font-weight:500;letter-spacing:0}
+.record-card[data-empty][data-shape=wide] .record-copy p{font-size:max(12px,4.5cqw)}
+@media(prefers-reduced-motion:no-preference){.record-sleeve{transition:transform .28s cubic-bezier(.17,.65,.25,1)}.record-card:hover .record-sleeve{transform:rotateX(3deg) rotateY(-6deg) rotateZ(-4deg)}}
