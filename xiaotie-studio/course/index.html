@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小贴课签</title>
+<link rel="stylesheet" href="course.css">
+<script src="../../catalog-v2/runtime/shared-models.js" defer></script>
+<script src="course.js" defer></script>
+</head>
+<body>
+<main>
+<header><h1>小贴课签</h1><p>示例课表</p></header>
+<div class="demo" id="demo">
+  <label for="clock">拖动时间 <output id="now" for="clock"></output></label>
+  <input id="clock" type="range" min="800" max="1140" value="882" step="1">
+  <div class="presets">
+    <button type="button" data-tick="882">上课中</button>
+    <button type="button" data-tick="946">课间</button>
+    <button type="button" data-tick="1095">放学后</button>
+  </div>
+</div>
+<div class="grid guide" aria-hidden="true"><span>方形</span><span>横版</span></div>
+<div id="specimens" aria-busy="true"></div>
+</main>
+</body>
+</html>
